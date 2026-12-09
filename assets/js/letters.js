@@ -22,9 +22,9 @@
   let current = null;
 
   // Zoom levels, relative to "fit": 100% shows the whole letter on screen.
-  // Letters open at 175%, which is comfortable to read on a laptop or desktop.
+  // Letters open at 125% on a laptop or desktop.
   const LEVELS = [1, 1.25, 1.5, 1.75, 2, 2.5, 3, 4];
-  const START = 3;
+  const START = 1;
   let level = START;
   const zIn = document.getElementById('zoom-in'), zOut = document.getElementById('zoom-out'), zFit = document.getElementById('zoom-fit');
   function size() {
