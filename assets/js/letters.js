@@ -6,7 +6,8 @@
     { n: 4, title: 'Distance', landscape: false },
     { n: 5, title: 'Welcome back', landscape: true },
     { n: 6, title: 'My Star', landscape: true },
-    { n: 7, title: 'Falling For You', landscape: true }
+    { n: 7, title: 'Falling For You', landscape: true },
+    { n: 8, title: 'Overthinking', landscape: false }
   ];
   const grid = document.getElementById('letters');
   grid.innerHTML = LETTERS.map((l, i) => `
