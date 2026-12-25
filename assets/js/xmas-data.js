@@ -5,13 +5,22 @@
   - FIVE_STAR: text 5 star rewards. VOICE_NOTES also works here, like in gacha-data.js.
   - FAILS: what you get when you lose the 50/50 (coal). `img` is optional.
 
-  PLACEHOLDER CONTENT: swap these for the real Christmas notes.
+  The 4 and 5 star notes below are still placeholders.
 */
 window.XMAS_DATA = {
   THREE_STAR: [
-    'Placeholder Christmas note 1.',
-    'Placeholder Christmas note 2.',
-    'Placeholder Christmas note 3.'
+    'On cold days, I’d love to just hug you close and sit by a fireplace.',
+    'I wished for an amazing present last year. Safe to say, Santa delivered this year.',
+    'It would be fun to bully kids and tell them Santa doesn’t exist.',
+    'I’d build a snowman with you! It won’t be very good but I would anyways.',
+    'I have never seen snow. It’s a dream of mine to see real snow one day.',
+    'Last Christmas I gave you my heart, but the very next day you said you were gay.',
+    'If it snowed over here, I would suplex you into the snow and run away.',
+    'Are you a Christmas tree? Because I want to burn down the forest.',
+    'I’d love to decorate an actual Christmas tree with you someday.',
+    'May your stay in Mumbai be filled with nothing but joy and peace.',
+    'You’re so hot I could bake cookies on you.',
+    'I’d say we should make snow angels but you already are one.'
   ],
   FOUR_STAR: [
     'Placeholder 4 star Christmas note.'
