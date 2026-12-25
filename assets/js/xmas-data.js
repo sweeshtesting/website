@@ -28,7 +28,12 @@ window.XMAS_DATA = {
     'Would you light a forest on fire if I were to beef with Smokey the Bear?',
     'I adore you from my head to my mistletoe :3',
     'Can I slide down your chimney? I don’t know what this means, but it sounds romantic.',
-    'I hope we can celebrate the next Christmas together.'
+    'I hope we can celebrate the next Christmas together.',
+    'You’re worth melting for.',
+    'If we were Santa’s slaves, I’d make you do all the work while I lounge around.',
+    'I wondered what giving hot chocolate to a hot person would feel like. It feels great.',
+    'I want to eat marshmallows by the campfire with you, but I can’t light a fire to save my life.',
+    'I’d give you a red nose just so it would light up when I boop you.'
   ],
   FOUR_STAR: [
     'Placeholder 4 star Christmas note.'
