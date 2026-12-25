@@ -33,7 +33,12 @@ window.XMAS_DATA = {
     'If we were Santa’s slaves, I’d make you do all the work while I lounge around.',
     'I wondered what giving hot chocolate to a hot person would feel like. It feels great.',
     'I want to eat marshmallows by the campfire with you, but I can’t light a fire to save my life.',
-    'I’d give you a red nose just so it would light up when I boop you.'
+    'I’d give you a red nose just so it would light up when I boop you.',
+    'I’d go ice-skating with you, but I am afraid I have already fallen for you.',
+    'They say you put the best thing on top of a Christmas tree. So, I won’t be putting you up there, just a dollar store star instead.',
+    'I would be eating more Christmas candies, but unfortunately, you’re already so sweet.',
+    'Are you an ornament? Because I want to hang with you all season long <3',
+    'Do you like candy canes? That’s it, that’s the whole note.'
   ],
   FOUR_STAR: [
     'Placeholder 4 star Christmas note.'
