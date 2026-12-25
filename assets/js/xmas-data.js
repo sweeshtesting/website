@@ -12,7 +12,7 @@ window.XMAS_DATA = {
     'On cold days, I’d love to just hug you close and sit by a fireplace.',
     'I wished for an amazing present last year. Safe to say, Santa delivered this year.',
     'It would be fun to bully kids and tell them Santa doesn’t exist.',
-    'I’d build a snowman with you! It won’t be very good but I would anyways.',
+    'I’d build a snowman with you! It won’t be very good, but I would anyway.',
     'I have never seen snow. It’s a dream of mine to see real snow one day.',
     'Last Christmas I gave you my heart, but the very next day you said you were gay.',
     'If it snowed over here, I would suplex you into the snow and run away.',
@@ -20,7 +20,7 @@ window.XMAS_DATA = {
     'I’d love to decorate an actual Christmas tree with you someday.',
     'May your stay in Mumbai be filled with nothing but joy and peace.',
     'You’re so hot I could bake cookies on you.',
-    'I’d say we should make snow angels but you already are one.'
+    'I’d say we should make snow angels, but you already are one.'
   ],
   FOUR_STAR: [
     'Placeholder 4 star Christmas note.'
