@@ -21,6 +21,6 @@ window.XMAS_DATA = {
   ],
   VOICE_NOTES: [],
   FAILS: [
-    { id: 'coal', name: 'Coal', text: 'You got coal. Better luck next time!' }
+    { id: 'coal', name: 'Coal', img: 'assets/img/xmas/coal.webp', alt: 'Three lumps of coal', text: 'Coal for you!' }
   ]
 };
