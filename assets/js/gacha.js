@@ -65,6 +65,7 @@
   function $(s) { return document.querySelector(s); }
   function show(name) {
     Object.entries(views).forEach(([k, el]) => el.classList.toggle('active', k === name));
+    document.querySelector('.gacha').dataset.view = name;
     if (name === 'inventory') renderInventory();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }

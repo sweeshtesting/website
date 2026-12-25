@@ -348,10 +348,14 @@ body.dark-page { background: #10172f; }
 .gacha [hidden] { display: none !important; }
 
 /* Christmas theme */
-.gacha .xmas-bg { position: absolute; inset: 0; display: none; background: url('../img/xmas/wrapping-paper.webp') 0 0 / max(calc(1868 * var(--u)), 100%) auto; opacity: .5; }
-.gacha.xmas { background: linear-gradient(237deg, #f6eacc 0%, #628c60 100%); }
+.gacha .xmas-bg { position: absolute; inset: 0; display: none; background: url('../img/xmas/winter-house.webp') left center / cover; opacity: .5; }
 .gacha.xmas .stars { display: none; }
 .gacha.xmas .xmas-bg { display: block; }
+/* Darker behind the rewards and inventory so their labels stay readable on the snowy picture. */
+.gacha.xmas .xmas-bg::after { content: ''; position: absolute; inset: 0; background: rgba(10, 14, 35, .45); opacity: 0; transition: opacity .3s; }
+.gacha.xmas:not([data-view="banner"]) .xmas-bg::after { opacity: 1; }
+.gacha.xmas .card.locked { background: rgba(16, 23, 47, .55); border-color: rgba(225, 186, 96, .45); }
+.gacha.xmas .card.locked.r5 { background: linear-gradient(231deg, rgba(224, 178, 58, .5), rgba(211, 153, 5, .46)); }
 .gacha.xmas .banner-card .tab { background: #cf695f; }
 /* White text on the light wrapping paper needs a shadow to stay readable. */
 .gacha.xmas .view-title, .gacha.xmas .cell-label, .gacha.xmas .inv-stats, .gacha.xmas .inv-pager { text-shadow: 0 1px 2px rgba(0, 0, 0, .9), 0 0 12px rgba(0, 0, 0, .6); }
@@ -680,3 +684,11 @@ body.dark-page { background: #10172f; }
   .zoom-ctrl { top: 60px; right: 12px; } .zoom-ctrl button { min-width: 38px; height: 38px; }
   .ao3-intro .art { position: relative; right: auto; top: auto; display: block; width: 160px; margin: 24px auto 0; }
 }
+
+/* Pixel snow (assets/js/snow.js) */
+.snow-layer { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 70; pointer-events: none; image-rendering: pixelated; }
+.site-header .snow-toggle { position: absolute; top: 50%; transform: translateY(-50%); display: grid; place-items: center;
+  color: inherit; background: none; border: 1px solid currentColor; padding: 7px 9px; cursor: pointer; transition: background .2s, opacity .2s; }
+.site-header .snow-toggle:hover { background: rgba(127, 127, 127, .18); }
+.site-header .snow-toggle[aria-pressed="false"] { opacity: .45; }
+.site-header .snow-toggle svg { display: block; }
