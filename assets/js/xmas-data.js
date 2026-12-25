@@ -20,7 +20,15 @@ window.XMAS_DATA = {
     'I’d love to decorate an actual Christmas tree with you someday.',
     'May your stay in Mumbai be filled with nothing but joy and peace.',
     'You’re so hot I could bake cookies on you.',
-    'I’d say we should make snow angels, but you already are one.'
+    'I’d say we should make snow angels, but you already are one.',
+    'Let’s exchange gifts! I’ll be yours and you will be mine :3',
+    'You make me believe in Christmas miracles.',
+    'You’re like Mumbai’s traffic on Christmas. Unavoidable and all I can think about when I go outside.',
+    'I’d say you deserve coal this holiday, but I would feel bad. You still do.',
+    'Would you light a forest on fire if I were to beef with Smokey the Bear?',
+    'I adore you from my head to my mistletoe :3',
+    'Can I slide down your chimney? I don’t know what this means, but it sounds romantic.',
+    'I hope we can celebrate the next Christmas together.'
   ],
   FOUR_STAR: [
     'Placeholder 4 star Christmas note.'
