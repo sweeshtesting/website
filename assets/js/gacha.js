@@ -29,7 +29,7 @@
   }
   const banners = {
     compliment: makeBanner('gacha', D, { firstFail: 'rickroll' }),
-    xmas: makeBanner('gacha-xmas', window.XMAS_DATA || {}, {})
+    xmas: makeBanner('gacha-xmas', window.XMAS_DATA || {}, { firstFail: 'rickroll-xmas' })
   };
   let B = banners[Cozy.load('gacha-banner', 'compliment')] || banners.compliment;
 
