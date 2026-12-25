@@ -9,37 +9,47 @@
   function chance5(n) { return n >= 90 ? 1 : n < 74 ? 0.006 : Math.min(1, 0.006 + 0.06 * (n - 73)); }
   function chance4(n) { return n >= 10 ? 1 : n === 9 ? 0.561 : 0.051; }
 
-  const state = Object.assign({ pity5: 0, pity4: 0, guaranteed: false, total: 0, owned: {}, tomatoes: 0 }, Cozy.load('gacha', {}));
-  const save = () => Cozy.save('gacha', state);
-
-  const pool = {
-    3: D.THREE_STAR.map((text, i) => ({ id: `3-${i}`, rarity: 3, n: i + 1, text })),
-    4: D.FOUR_STAR.map((text, i) => ({ id: `4-${i}`, rarity: 4, n: i + 1, text })),
-    5: D.VOICE_NOTES.map((v, i) => ({ id: `5-${i}`, rarity: 5, n: i + 1, voice: v }))
+  /* ---------- Banners ----------
+     Each banner has its own data, pity, 50/50 and inventory, saved separately. */
+  function makeBanner(key, data, opts) {
+    const state = Object.assign({ pity5: 0, pity4: 0, guaranteed: false, total: 0, owned: {}, tomatoes: 0 }, Cozy.load(key, {}));
+    const fives = (data.VOICE_NOTES || []).map(v => ({ voice: v })).concat((data.FIVE_STAR || []).map(text => ({ text })));
+    const pool = {
+      3: (data.THREE_STAR || []).map((text, i) => ({ id: `3-${i}`, rarity: 3, n: i + 1, text })),
+      4: (data.FOUR_STAR || []).map((text, i) => ({ id: `4-${i}`, rarity: 4, n: i + 1, text })),
+      5: fives.map((f, i) => Object.assign({ id: `5-${i}`, rarity: 5, n: i + 1 }, f))
+    };
+    // 50/50 losses. Older saves counted tomatoes separately; move that count into `owned`.
+    const fails = (data.FAILS || []).map(f => ({ id: f.id, rarity: 5, fail: f }));
+    if (state.tomatoes && !state.owned.tomato) state.owned.tomato = state.tomatoes;
+    delete state.tomatoes;
+    // On the compliment banner the very first 5★ is always the rickroll (counts as a lost 50/50).
+    if (!state.got5) state.got5 = !opts.firstFail || [...pool[5], ...fails].some(it => state.owned[it.id]);
+    return Object.assign({ key, state, pool, fails, save: () => Cozy.save(key, state) }, opts);
+  }
+  const banners = {
+    compliment: makeBanner('gacha', D, { firstFail: 'rickroll' }),
+    xmas: makeBanner('gacha-xmas', window.XMAS_DATA || {}, {})
   };
-  // 50/50 losses. Older saves counted tomatoes separately; move that count into `owned`.
-  const FAILS = D.FAILS.map(f => ({ id: f.id, rarity: 5, fail: f }));
-  if (state.tomatoes && !state.owned.tomato) state.owned.tomato = state.tomatoes;
-  delete state.tomatoes;
-  // The very first 5★ is always the rickroll (counts as a lost 50/50). Saves that already have a 5★ skip this.
-  if (!state.got5) state.got5 = [...pool[5], ...FAILS].some(it => state.owned[it.id]);
+  let B = banners[Cozy.load('gacha-banner', 'compliment')] || banners.compliment;
 
   function pick(list) {
     // Prefer rewards you don't have yet, so the collection fills up.
-    const fresh = list.filter(it => !state.owned[it.id]);
+    const fresh = list.filter(it => !B.state.owned[it.id]);
     const from = fresh.length ? fresh : list;
     return from[Math.floor(Math.random() * from.length)];
   }
 
   function pullOnce() {
+    const state = B.state, pool = B.pool, FAILS = B.fails;
     state.total++;
     const n5 = state.pity5 + 1, n4 = state.pity4 + 1;
     const r = Math.random();
     let item;
     if (r < chance5(n5)) {
       state.pity5 = 0; state.pity4 = n4;
-      if (!state.got5) { state.got5 = true; state.guaranteed = true; item = FAILS.find(f => f.id === 'rickroll') || pick(FAILS); }
-      else if (state.guaranteed || Math.random() < 0.5) { state.guaranteed = false; item = pick(pool[5]); }
+      if (!state.got5) { state.got5 = true; state.guaranteed = true; item = FAILS.find(f => f.id === B.firstFail) || pick(FAILS); }
+      else if (state.guaranteed || !FAILS.length || Math.random() < 0.5) { state.guaranteed = false; item = pick(pool[5]); }
       else { state.guaranteed = true; item = pick(FAILS); }
     } else if (Math.random() < chance4(n4)) {
       state.pity5 = n5; state.pity4 = 0; item = pick(pool[4]);
@@ -66,7 +76,7 @@
   let lastPull = [];
   function warp(count) {
     lastPull = Array.from({ length: count }, pullOnce);
-    save();
+    B.save();
     const best = Math.max(...lastPull.map(i => i.rarity));
     flash(best);
     const grid = $('#reward-grid');
@@ -100,8 +110,8 @@
   let tier = 3, page = 0;
   const PER_PAGE = 12;
   function invItems() {
-    const list = pool[tier].slice();
-    if (tier === 5) list.push(...FAILS);
+    const list = B.pool[tier].slice();
+    if (tier === 5) list.push(...B.fails);
     return list;
   }
   function renderInventory() {
@@ -111,15 +121,15 @@
     page = Math.min(page, pages - 1);
     const slice = list.slice(page * PER_PAGE, (page + 1) * PER_PAGE);
     $('#inv-grid').innerHTML = slice.map(it => {
-      const have = state.owned[it.id];
-      const name = !have ? 'Not unlocked' : it.fail ? `${it.fail.name} x${have}` : `${it.rarity === 5 ? 'Voice note' : 'Note'} #${it.n} x${have}`;
+      const have = B.state.owned[it.id];
+      const name = !have ? 'Not unlocked' : it.fail ? `${it.fail.name} x${have}` : `${it.voice ? 'Voice note' : 'Note'} #${it.n} x${have}`;
       return `<div class="inv-cell"><button class="card r${it.rarity}${have ? '' : ' locked'}" data-id="${it.id}" ${have ? '' : 'disabled'} aria-label="${name}"><span class="star">${star}</span></button><span class="cell-label">${name}</span></div>`;
     }).join('');
     $('#inv-page').textContent = `${page + 1} / ${pages}`;
     $('#inv-prev').disabled = page === 0;
     $('#inv-next').disabled = page >= pages - 1;
-    const got = pool[tier].filter(it => state.owned[it.id]).length;
-    $('#inv-stats').innerHTML = `${got} of ${pool[tier].length} collected · ${state.total} pulls · 5★ pity ${state.pity5}/90${state.guaranteed ? ' · next 5★ guaranteed' : ''}`;
+    const state = B.state, got = B.pool[tier].filter(it => state.owned[it.id]).length;
+    $('#inv-stats').innerHTML = `${got} of ${B.pool[tier].length} collected · ${state.total} pulls · 5★ pity ${state.pity5}/90${state.guaranteed ? ' · next 5★ guaranteed' : ''}`;
   }
   document.querySelector('.tabs').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
@@ -129,7 +139,7 @@
   $('#inv-next').addEventListener('click', () => { page++; renderInventory(); });
   $('#inv-grid').addEventListener('click', e => {
     const c = e.target.closest('.card:not(.locked)'); if (!c) return;
-    const owned = invItems().filter(it => state.owned[it.id]);
+    const owned = invItems().filter(it => B.state.owned[it.id]);
     openNotes(owned, owned.findIndex(it => it.id === c.dataset.id));
   });
 
@@ -157,7 +167,7 @@
     const stars = star.repeat(it.rarity);
     if (it.fail) {
       const f = it.fail;
-      paper.innerHTML = `<div class="stars">${stars}</div><img class="tomato" src="${esc(f.img)}" alt="${esc(f.alt || f.name)}"><div class="quote">${esc(f.text)}</div>`;
+      paper.innerHTML = `<div class="stars">${stars}</div>${f.img ? `<img class="tomato" src="${esc(f.img)}" alt="${esc(f.alt || f.name)}">` : ''}<div class="quote">${esc(f.text)}</div>`;
       // Some losses come with a song that loops until the note is closed.
       if (f.audio) { vAudio.src = f.audio; vAudio.loop = true; vAudio.onplay = vAudio.onpause = vAudio.onended = vAudio.onseeked = vAudio.onloadedmetadata = null; vAudio.play().catch(() => {}); }
     } else if (it.voice) {
@@ -174,7 +184,7 @@
       const long = it.text.length > 120;
       paper.innerHTML = `<div class="stars">${stars}</div><div class="quote${long ? ' long' : ''}">“${esc(it.text)}”</div>`;
     }
-    const count = state.owned[it.id] || 0;
+    const count = B.state.owned[it.id] || 0;
     if (count) paper.insertAdjacentHTML('beforeend', `<span class="qty">x${count}</span>`);
     fitText();
     counter.textContent = `${at + 1}/${notes.length}`;
@@ -247,5 +257,19 @@
     if (e.key === 'ArrowRight') $('#note-next').click();
   });
 
+  /* ---------- Switching banners ----------
+     The two tilted cards above the banner switch between the compliment and Christmas gachas. */
+  function setBanner(name) {
+    B = banners[name] || banners.compliment;
+    Cozy.save('gacha-banner', name);
+    const g = document.querySelector('.gacha');
+    g.classList.toggle('xmas', name === 'xmas');
+    document.body.classList.toggle('xmas-page', name === 'xmas');
+    document.querySelectorAll('[data-banner]').forEach(el => el.hidden = el.dataset.banner !== name);
+    document.querySelectorAll('[data-switch]').forEach(b => b.setAttribute('aria-pressed', b.dataset.switch === name));
+    tier = 3; page = 0;
+  }
+  document.querySelectorAll('[data-switch]').forEach(b => b.addEventListener('click', () => setBanner(b.dataset.switch)));
+  setBanner(B === banners.xmas ? 'xmas' : 'compliment');
   show('banner');
 })();

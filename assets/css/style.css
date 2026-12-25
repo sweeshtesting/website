@@ -291,7 +291,7 @@ body.dark-page { background: #10172f; }
 .gacha .view.active { display: flow-root; animation: fadein .4s ease; }
 @keyframes fadein { from { opacity: 0; } }
 /* The card grows with its text, and the warp buttons sit under the text, so nothing can overlap. */
-.banner-card { position: relative; margin-top: calc(133 * var(--u)); width: calc(628 * var(--u)); min-height: calc(628 * var(--u)); background: var(--cream); border-top-right-radius: 50px; color: #000; padding: calc(62 * var(--u)) calc(75 * var(--u)) calc(49 * var(--u)); }
+.banner-card { position: relative; z-index: 1; margin-top: calc(202 * var(--u)); width: calc(628 * var(--u)); min-height: calc(628 * var(--u)); background: var(--cream); border-top-right-radius: 50px; color: #000; padding: calc(62 * var(--u)) calc(75 * var(--u)) calc(49 * var(--u)); }
 .banner-card .tab { position: absolute; left: -19px; top: calc(70 * var(--u)); width: 37px; height: calc(270 * var(--u)); background: #222; }
 .banner-card .kicker { font-family: var(--pixel); font-size: 11px; letter-spacing: 2.52px; text-transform: uppercase; }
 .banner-card .five { font-family: var(--mono); color: #f2c85c; font-size: 14px; letter-spacing: 4.2px; margin-top: 6px; }
@@ -319,6 +319,45 @@ body.dark-page { background: #10172f; }
 .pixel-cat { position: absolute; left: calc(699 * var(--vw)); bottom: 0; width: min(calc(533 * var(--vw)), calc(831 * var(--u))); image-rendering: pixelated; pointer-events: none; z-index: 1; animation: catbob 3.2s steps(2, end) infinite; }
 @keyframes catbob { 50% { transform: translateY(calc(-4 * var(--u))); } }
 .banner .next { right: calc(74 * var(--u)); top: calc(334 * var(--u)); }
+
+/* The two tilted cards above the banner switch gachas. Each card sits in its Figma bounding box;
+   the picked gacha's card is solid and in front, the other is faded and behind. */
+.swap-card { position: absolute; width: calc(326.3 * var(--u)); height: calc(363.25 * var(--u)); padding: 0; border: 0; background: none; pointer-events: none;
+  transition: left .5s ease, top .5s ease; }
+.swap-card::before { content: ''; position: absolute; left: calc(11.71 * var(--u)); top: calc(80.67 * var(--u)); width: calc(302.87 * var(--u)); height: calc(201.91 * var(--u));
+  background: rgba(16, 23, 47, .5); border: 1px solid rgba(225, 186, 96, .5); pointer-events: auto; cursor: pointer; transition: background .4s, border-color .4s, box-shadow .2s; }
+.swap-card img { position: absolute; object-fit: cover; pointer-events: auto; cursor: pointer; opacity: .55; transition: opacity .4s; }
+.swap-card[aria-pressed="true"]::before, .swap-card[aria-pressed="true"] img { cursor: default; }
+.swap-card[aria-pressed="false"]:hover::before { box-shadow: 0 0 24px rgba(242, 200, 92, .55); }
+.swap-card.dark { left: calc(39.64 * var(--u)); top: calc(29.38 * var(--u)); z-index: 0; }
+.swap-card.dark::before { transform: rotate(60deg); }
+.swap-card.dark img { left: calc(44.85 * var(--u)); top: calc(58.47 * var(--u)); width: calc(209.56 * var(--u)); height: calc(202.11 * var(--u)); object-position: center 53.2%; transform: rotate(-30deg); }
+.swap-card.green { left: calc(249.02 * var(--u)); top: calc(66 * var(--u)); }
+.swap-card.green::before { transform: rotate(120deg); z-index: -1; }
+.swap-card.green img { left: calc(99.52 * var(--u)); top: calc(81.48 * var(--u)); width: calc(175.23 * var(--u)); height: calc(170.04 * var(--u)); object-position: center top; transform: rotate(-155.27deg) scaleY(-1); z-index: -1; }
+.swap-card.dark[aria-pressed="true"]::before { background: #10172f; border-color: #e1ba60; }
+.swap-card.dark[aria-pressed="true"] img { opacity: 1; }
+.gacha.xmas .swap-card.dark { left: calc(57 * var(--u)); top: calc(68 * var(--u)); }
+.gacha.xmas .swap-card.dark::before, .gacha.xmas .swap-card.dark img { z-index: -2; }
+.gacha.xmas .swap-card.green { left: calc(261 * var(--u)); top: calc(29 * var(--u)); }
+.gacha.xmas .swap-card.green::before { background: #375029; border-color: #e1ba60; z-index: 0; }
+/* In the Christmas banner the Santa hat hangs over the edge of the cream card. */
+.gacha.xmas .swap-card.green img { opacity: 1; z-index: 2; }
+.banner-tabs { display: none; }
+.gacha .banner { isolation: isolate; }
+.gacha [hidden] { display: none !important; }
+
+/* Christmas theme */
+.gacha .xmas-bg { position: absolute; inset: 0; display: none; background: url('../img/xmas/wrapping-paper.webp') 0 0 / max(calc(1868 * var(--u)), 100%) auto; opacity: .5; }
+.gacha.xmas { background: linear-gradient(237deg, #f6eacc 0%, #628c60 100%); }
+.gacha.xmas .stars { display: none; }
+.gacha.xmas .xmas-bg { display: block; }
+.gacha.xmas .banner-card .tab { background: #cf695f; }
+/* White text on the light wrapping paper needs a shadow to stay readable. */
+.gacha.xmas .view-title, .gacha.xmas .cell-label, .gacha.xmas .inv-stats, .gacha.xmas .inv-pager { text-shadow: 0 1px 2px rgba(0, 0, 0, .9), 0 0 12px rgba(0, 0, 0, .6); }
+.gacha.xmas .back-gacha { background: #10172f; border-color: #10172f; }
+.gacha.xmas .back-gacha:hover { background: #1d2850; }
+.pixel-cat.hat { left: calc(715 * var(--vw)); width: min(calc(458.36 * var(--vw)), calc(714 * var(--u))); }
 
 .reward-grid { display: grid; grid-template-columns: repeat(5, calc(207 * var(--u))); gap: calc(87 * var(--u)) calc(24 * var(--u)); justify-content: center; margin-top: calc(53 * var(--u)); }
 .reward-grid.single { grid-template-columns: calc(207 * var(--u)); }
@@ -598,6 +637,13 @@ body.dark-page { background: #10172f; }
   .pixel-cat { position: relative; left: auto; display: block; width: 220px; margin: 24px auto 0; }
   .banner .next { position: relative; right: auto; top: auto; margin: 16px auto 0; display: grid; width: 160px; height: 44px; font-size: 14px; font-family: var(--pixel); }
   .banner .next::after { content: ' INVENTORY'; margin-left: 4px; }
+  .swap-card { display: none; }
+  .banner-tabs { display: flex; justify-content: center; gap: 8px; margin: 70px 16px 0; position: relative; z-index: 2; }
+  .banner-tabs + .banner-card { margin-top: 16px; }
+  .banner-tabs button { flex: 1; max-width: 170px; height: 40px; border: 1px solid #e1ba60; background: rgba(16, 23, 47, .6); color: #fff; font-family: var(--pixel); font-size: 12px; letter-spacing: 1.4px; text-transform: uppercase; }
+  .banner-tabs button[aria-pressed="true"] { background: #10172f; box-shadow: 0 0 16px rgba(242, 200, 92, .45); }
+  .gacha.xmas .banner-tabs button[aria-pressed="true"] { background: #375029; }
+  .pixel-cat.hat { left: auto; width: 190px; }
   .reward-grid { grid-template-columns: repeat(2, 140px); gap: 16px; }
   .reward-grid.single { grid-template-columns: 160px; }
   .card { width: 140px; height: 110px; }

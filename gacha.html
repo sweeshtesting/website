@@ -6,7 +6,7 @@
 <link rel="icon" href="assets/img/flower-c.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=1797779286">
+<link rel="stylesheet" href="assets/css/style.css?v=1798203059">
 <title>Gacha · Our Cozy Corner</title>
 <meta name="description" content="Happy Birthday Honey <3">
 <meta property="og:type" content="website">
@@ -24,27 +24,43 @@
 <header class="site-header dark" data-header></header>
 <main class="gacha">
   <div class="stars" aria-hidden="true"></div>
+  <div class="xmas-bg" aria-hidden="true"></div>
 
   <section class="view banner" id="v-banner">
     <div class="currency">
       <span class="pill"><img src="assets/img/ticket-b.png" alt="Golden tickets">∞</span>
       <span class="pill crystal"><img src="assets/img/crystal.webp" alt="Crystals">∞</span>
     </div>
+    <!-- The two tilted cards switch between the gachas. -->
+    <button class="swap-card dark" data-switch="compliment" aria-label="Switch to the compliment gacha"><img src="assets/img/xmas/card-star.webp" alt=""></button>
+    <button class="swap-card green" data-switch="xmas" aria-label="Switch to the Christmas gacha"><img src="assets/img/xmas/santa-hat.webp" alt=""></button>
+    <div class="banner-tabs"><button data-switch="compliment">Compliments</button><button data-switch="xmas">Christmas</button></div>
     <div class="banner-card">
       <span class="tab" aria-hidden="true"></span>
       <div class="kicker">permanent warp</div>
       <div class="five">✦ ✦ ✦ ✦ ✦</div>
-      <h1>THE COMPLIMENT GACHA!</h1>
-      <hr>
-      <p>This is an excuse for me to shower you with all the compliments I have wanted to. But let’s make it a bit more fun by having you gamble for it.</p>
-      <p>There are around 50 normal ones and a few 5 star voice notes hidden in this one! I wonder if you can get them all.</p>
-      <p>Oh, and... don’t lose the 50/50 :P</p>
+      <div data-banner="compliment">
+        <h1>THE COMPLIMENT GACHA!</h1>
+        <hr>
+        <p>This is an excuse for me to shower you with all the compliments I have wanted to. But let’s make it a bit more fun by having you gamble for it.</p>
+        <p>There are around 50 normal ones and a few 5 star voice notes hidden in this one! I wonder if you can get them all.</p>
+        <p>Oh, and... don’t lose the 50/50 :P</p>
+      </div>
+      <div data-banner="xmas" hidden>
+        <h1>THE CHRISTMAS GACHA!</h1>
+        <hr>
+        <p>Merry Christmas!</p>
+        <p>What better way to celebrate Christmas than by gambling some more?</p>
+        <p>This is kind of like the last one with compliments, but with a more Christmas theme! You can also get accessories to use in the other game mode from here!</p>
+        <p>Oh, and... don’t lose the 50/50 or you get coal.</p>
+      </div>
       <div class="warp-row">
         <button class="warp-btn" id="warp1"><img src="assets/img/ticket-b.png" alt=""><span class="n">x1</span><span class="sep"></span><span class="w">Warp x1</span></button>
         <button class="warp-btn" id="warp10"><img src="assets/img/ticket-b.png" alt=""><span class="n">x10</span><span class="sep"></span><span class="w">Warp x10</span></button>
       </div>
     </div>
-    <img class="pixel-cat" src="assets/img/pixel-cat.svg" alt="A pixel black cat with little sparkles">
+    <img class="pixel-cat" data-banner="compliment" src="assets/img/pixel-cat.svg" alt="A pixel black cat with little sparkles">
+    <img class="pixel-cat hat" data-banner="xmas" hidden src="assets/img/xmas/pixel-cat-hat.svg" alt="A pixel black cat in a Santa hat">
     <button class="arrow-btn next" id="to-inventory" aria-label="Open inventory">›</button>
   </section>
 
@@ -79,8 +95,9 @@
 </div>
 
 <footer class="site-footer short" data-footer data-no-top data-text="THAT’S ALL FOR NOW!"></footer>
-<script src="assets/js/core.js?v=1797779286"></script>
-<script src="assets/js/gacha-data.js?v=1797779286"></script>
-<script src="assets/js/gacha.js?v=1797779286"></script>
+<script src="assets/js/core.js?v=1798203059"></script>
+<script src="assets/js/xmas-data.js?v=1798203059"></script>
+<script src="assets/js/gacha-data.js?v=1798203059"></script>
+<script src="assets/js/gacha.js?v=1798203059"></script>
 </body>
 </html>
